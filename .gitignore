@@ -1,0 +1,24 @@
+# Python bytecode / cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments (none in use yet, but never commit one if created)
+venv/
+.venv/
+env/
+
+# Secrets — Streamlit's convention is that credentials live in
+# .streamlit/secrets.toml, which must never be committed. This project has
+# no secrets today, but this rule stays in place before any are ever added.
+.streamlit/secrets.toml
+.env
+*.env
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+
+# Logs and other transient output
+*.log
