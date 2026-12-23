@@ -1,5 +1,5 @@
 """
-TELLAR — Portfolio Intelligence (Step 7: upload & data pipeline)
+TELLAR: Portfolio Intelligence (Step 7: upload & data pipeline)
 
 Presentation layer only. All financial calculation happens in
 engine/calculations.py; all threshold/alert logic happens in
@@ -21,7 +21,7 @@ from ui.format import fmt_money, fmt_pct, fmt_pct_points, fmt_period_range, delt
 from ui.styles import CUSTOM_CSS
 from ui.support import supporting_columns_for, magnitude_label
 
-st.set_page_config(page_title="TELLAR — Portfolio Intelligence", layout="wide", page_icon="◆")
+st.set_page_config(page_title="TELLAR: Portfolio Intelligence", layout="wide", page_icon="◆")
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 ACCENT = "#29432F"      # Forest Green — actual
