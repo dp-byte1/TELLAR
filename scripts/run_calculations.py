@@ -1,5 +1,5 @@
 """
-TELLAR — Run the Calculation Engine (Step 4)
+TELLAR: Run the Calculation Engine (Step 4)
 
 Reads the synthetic portfolio data, runs it through engine/calculations.py,
 and writes out the derived metrics.
@@ -8,10 +8,10 @@ Run (from the Tellar folder):
     python3 scripts/run_calculations.py
 
 Outputs:
-    data/calculated_metrics.csv        — one row per property per month, with
+    data/calculated_metrics.csv        - one row per property per month, with
                                           margins, variances, growth rates,
                                           trailing trends, and peer comparisons
-    data/portfolio_aggregations.csv    — fund-level and portfolio-level
+    data/portfolio_aggregations.csv    - fund-level and portfolio-level
                                           monthly rollups
 """
 

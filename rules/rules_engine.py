@@ -1,10 +1,10 @@
 """
-TELLAR — Rule-Based Intelligence Engine (Step 5)
+TELLAR: Rule-Based Intelligence Engine (Step 5)
 
 Looks at the metrics produced by engine/calculations.py and decides which
 ones deserve attention. This is the layer that turns numbers into Findings:
 plain-language statements of what changed, why it matters, and what to
-check next — each one traceable back to the exact calculated metric and
+check next - each one traceable back to the exact calculated metric and
 threshold that triggered it.
 
 No AI is used here. Every rule is a plain, explainable threshold on a
@@ -130,7 +130,7 @@ def _make_expense_creep_rule(col):
     def rule_fn(df):
         since_start = _since_start_pct(df, col)
         # A step-change spike (one big jump) is a different problem from a
-        # gradual creep — exclude it here so it isn't double-counted with
+        # gradual creep - exclude it here so it isn't double-counted with
         # a dedicated spike rule (e.g. rm_spike).
         max_single_month_move = df.groupby("property")[col].transform(
             lambda s: s.pct_change().abs().max()
@@ -170,7 +170,7 @@ def rule_large_capex(df):
 
 def capex_materiality_log(metrics_df):
     """Every month where capex was unusually large, and whether it was
-    escalated to a finding — for transparency into why a large dollar
+    escalated to a finding - for transparency into why a large dollar
     figure did or didn't get flagged."""
     df = metrics_df.copy()
     df["reporting_period"] = pd.to_datetime(df["reporting_period"])
@@ -215,7 +215,7 @@ def evaluate_all_rules(metrics_df):
 
 # For metrics that describe a *trend* (not a single-event spike), a single
 # isolated month crossing the threshold is more likely to be noise bouncing
-# around the line than a real, sustained problem — require it to hold for
+# around the line than a real, sustained problem - require it to hold for
 # at least this many consecutive months before it becomes a finding.
 MIN_MONTHS_ACTIVE = {
     "NOI Deterioration": 2,
@@ -326,7 +326,7 @@ TEMPLATES = {
         ),
         why_it_matters=(
             "A sudden expense spike can be a one-time event (e.g. a major repair) or the "
-            "start of a recurring cost increase — the distinction matters for forecasting."
+            "start of a recurring cost increase. The difference matters for forecasting."
         ),
         what_to_investigate=(
             "Confirm what drove the spike and whether the higher cost level will continue "

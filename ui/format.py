@@ -1,9 +1,9 @@
-"""TELLAR UI — number formatting helpers. Presentation only; no calculation."""
+"""TELLAR UI: number formatting helpers. Presentation only; no calculation."""
 
 
 def fmt_money(value, compact=False, decimals=0):
     if value is None or value != value:  # NaN check without importing pandas
-        return "—"
+        return "n/a"
     sign = "-" if value < 0 else ""
     value = abs(value)
     if compact:
@@ -17,14 +17,14 @@ def fmt_money(value, compact=False, decimals=0):
 
 def fmt_pct(value, decimals=1, signed=False):
     if value is None or value != value:
-        return "—"
+        return "n/a"
     sign = "+" if signed and value > 0 else ""
     return f"{sign}{value * 100:.{decimals}f}%"
 
 
 def fmt_pct_points(value, decimals=1, signed=True):
     if value is None or value != value:
-        return "—"
+        return "n/a"
     sign = "+" if signed and value > 0 else ""
     return f"{sign}{value:.{decimals}f} pts"
 

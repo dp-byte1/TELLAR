@@ -24,8 +24,8 @@ from ui.support import supporting_columns_for, magnitude_label
 st.set_page_config(page_title="TELLAR: Portfolio Intelligence", layout="wide", page_icon="◆")
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-ACCENT = "#29432F"      # Forest Green — actual
-BUDGET_LINE = "#66785B"  # Olive Green — budget
+ACCENT = "#29432F"      # Forest Green - actual
+BUDGET_LINE = "#66785B"  # Olive Green - budget
 
 if "expanded_findings" not in st.session_state:
     st.session_state.expanded_findings = set()
@@ -79,7 +79,7 @@ def legend_row():
 
 def render_overview_surface(hero_label, hero_value, hero_delta_class, hero_delta_text, metric_cells):
     """Hero metric + supporting metric grid on a single light-green surface
-    panel. Built as ONE markdown call — see the note in render_finding for
+    panel. Built as ONE markdown call - see the note in render_finding for
     why that matters."""
     grid_cells = ""
     for label, value, delta, dclass in metric_cells:
@@ -119,7 +119,7 @@ def render_finding(i, f, metrics_df):
     expanded = key in st.session_state.expanded_findings
 
     # Built and rendered as ONE markdown call so the severity-tinted card
-    # actually wraps this content — Streamlit parses each markdown() call
+    # actually wraps this content - Streamlit parses each markdown() call
     # as its own isolated HTML fragment, so a <div> opened here cannot be
     # closed by a later, separate markdown() call.
     period_line = (
@@ -155,7 +155,7 @@ def render_finding(i, f, metrics_df):
     if expanded:
         cols, labels = supporting_columns_for(f["rule_id"])
         # Some supporting columns (e.g. rental_income, ar_30) are optional
-        # in the data contract — an uploaded file may not have them.
+        # in the data contract - an uploaded file may not have them.
         available = [(c, lbl) for c, lbl in zip(cols, labels) if c in metrics_df.columns]
         cols, labels = ([c for c, _ in available], [lbl for _, lbl in available]) if available else (["noi"], ["NOI"])
         history = (
@@ -200,7 +200,7 @@ st.markdown(
 # ---------------------------------------------------------------------------
 # Portfolio source: demo dataset (default) or an uploaded file.
 #
-# Both paths end at the exact same build_portfolio_bundle() call — the
+# Both paths end at the exact same build_portfolio_bundle() call - the
 # calculation and rules engines never know or care which one was used.
 # An invalid upload stops the page here rather than silently falling back
 # to the demo data.
@@ -219,9 +219,9 @@ if source == "Upload Portfolio":
     )
     if uploaded is None:
         st.info(
-            "Upload a CSV or Excel file with TELLAR's required fields — fund, property, "
+            "Upload a CSV or Excel file with TELLAR's required fields (fund, property, "
             "asset type, reporting period, revenue, expense lines, NOI, budget, occupancy, "
-            "receivables, and capex — to analyze your own portfolio."
+            "receivables, and capex) to analyze your own portfolio."
         )
         st.stop()
 
@@ -241,7 +241,7 @@ if source == "Upload Portfolio":
     data = build_portfolio_bundle(result.dataframe)
     provenance_label = "UPLOADED PORTFOLIO"
     st.success(
-        f"File validated successfully — {result.dataframe['property'].nunique()} properties, "
+        f"File validated successfully: {result.dataframe['property'].nunique()} properties, "
         f"{result.dataframe['reporting_period'].nunique()} months."
     )
 else:
@@ -305,7 +305,7 @@ if findings.empty:
 else:
     high_count = (findings["severity"] == "High").sum()
     st.markdown(
-        f'<div class="tellar-findings-summary">{len(findings)} findings, sorted by severity — '
+        f'<div class="tellar-findings-summary">{len(findings)} findings, sorted by severity: '
         f'{high_count} require priority attention.</div>',
         unsafe_allow_html=True,
     )

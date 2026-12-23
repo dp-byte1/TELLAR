@@ -1,5 +1,5 @@
 """
-TELLAR — Run the Rule-Based Intelligence Engine (Step 5)
+TELLAR: Run the Rule-Based Intelligence Engine (Step 5)
 
 Reads the calculated metrics from Step 4, runs every rule in
 rules/rules_engine.py, and writes out the prioritized findings.
@@ -8,7 +8,7 @@ Run (from the Tellar folder):
     python3 scripts/run_rules.py
 
 Outputs:
-    data/findings.csv   — one row per finding, prioritized worst-first, with
+    data/findings.csv   - one row per finding, prioritized worst-first, with
                            the plain-language explanation and the numbers
                            that support it
 """

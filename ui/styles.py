@@ -1,11 +1,11 @@
 """
-TELLAR UI — design system (color-forward redesign)
+TELLAR UI: design system (color-forward redesign)
 
 Exact brand palette (all colors are used visibly, not as token accents):
-  Forest Green   #29432F  — primary brand, hero numbers, headings
-  Olive Green    #66785B  — secondary brand, budget/secondary chart line
-  Light Green    #E5EBDD  — surface panels behind key sections
-  Warm Ivory     #F7F4EC  — page background
+  Forest Green   #29432F  - primary brand, hero numbers, headings
+  Olive Green    #66785B  - secondary brand, budget/secondary chart line
+  Light Green    #E5EBDD  - surface panels behind key sections
+  Warm Ivory     #F7F4EC  - page background
   Dark Text      #1E241F
   Secondary Text #687068
   High severity  #B44A42 (text) / #F3E0DD (surface)
@@ -16,7 +16,7 @@ Exact brand palette (all colors are used visibly, not as token accents):
 Typeface: Manrope, loaded via an explicit <link> tag (not just @import)
 so it reliably wins the race against Streamlit's own stylesheet, plus an
 aggressive !important override on Streamlit/BaseWeb's own component
-classes — BaseWeb (the library behind st.selectbox/st.button) sets its
+classes - BaseWeb (the library behind st.selectbox/st.button) sets its
 own font-family with fairly high specificity, so a body-level rule alone
 does not reliably reach it.
 """

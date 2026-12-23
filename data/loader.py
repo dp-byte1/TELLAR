@@ -1,10 +1,10 @@
 """
-TELLAR — Upload Loader & Validator (Step 7)
+TELLAR: Upload Loader & Validator (Step 7)
 
 Turns an uploaded CSV/Excel file into the exact same clean, validated
 DataFrame shape that engine/calculations.py already expects from the
 synthetic dataset. This module does no financial math and makes no
-judgment calls about what's "notable" — it only answers one question:
+judgment calls about what's "notable" - it only answers one question:
 "is this file safe to hand to the calculation engine?"
 
 Pipeline: uploaded file -> read -> normalize column names -> validate
@@ -12,7 +12,7 @@ Pipeline: uploaded file -> read -> normalize column names -> validate
 
 Nothing here silently fixes bad data. If validation fails, the caller
 gets a list of plain-language reasons and the original data is discarded
-— it is the caller's job (app.py) to show those reasons and refuse to
+- it is the caller's job (app.py) to show those reasons and refuse to
 fall back to any other dataset.
 """
 
@@ -49,14 +49,14 @@ REQUIRED_COLUMNS = {
 }
 
 # Enrich the UI's finding drill-down tables when present, but the pipeline
-# runs fine without them — not required.
+# runs fine without them - not required.
 OPTIONAL_COLUMNS = ["location", "rental_income", "other_income", "ar_30", "ar_60"]
 
 TEXT_COLUMNS = [c for c, kind in REQUIRED_COLUMNS.items() if kind == "text"]
 NUMERIC_COLUMNS = [c for c, kind in REQUIRED_COLUMNS.items() if kind == "numeric"]
 
 # These financial fields can never legitimately be negative. NOI, budget,
-# and forecast are excluded on purpose — a struggling property can have a
+# and forecast are excluded on purpose - a struggling property can have a
 # genuinely negative NOI, so a negative value there isn't "impossible."
 NON_NEGATIVE_COLUMNS = [
     "total_revenue", "property_management", "repairs_maintenance", "utilities",
@@ -84,7 +84,7 @@ class LoadResult:
 
 def _normalize_column_names(df: pd.DataFrame) -> pd.DataFrame:
     """Tolerate incidental formatting differences (extra spaces, mixed
-    case, hyphens) without changing what column is required — 'Total
+    case, hyphens) without changing what column is required - 'Total
     Revenue' and 'total_revenue' are the same field."""
     df = df.copy()
     df.columns = [str(c).strip().lower().replace(" ", "_").replace("-", "_") for c in df.columns]
@@ -166,7 +166,7 @@ def validate(df: pd.DataFrame) -> list:
         if (occ > 1).any():
             errors.append(
                 "Column 'occupancy' should be a fraction between 0 and 1 (e.g. 0.93 for 93%) "
-                "— found value(s) above 1."
+                "(found values above 1)."
             )
 
         rev = numeric_coerced["total_revenue"]
@@ -202,7 +202,7 @@ def validate(df: pd.DataFrame) -> list:
 
 
 def _normalize_types(df: pd.DataFrame) -> pd.DataFrame:
-    """Only called once validation has already passed — converts columns
+    """Only called once validation has already passed - converts columns
     to the types engine/calculations.py expects."""
     df = df.copy()
     df["reporting_period"] = pd.to_datetime(df["reporting_period"])

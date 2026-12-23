@@ -47,7 +47,7 @@ client.
 
 - **3 fictional funds**: Meridian Growth Fund I, Meridian Income Fund II, Meridian Value Fund III
 - **9 fictional properties** across Multifamily, Office, Industrial, and Retail
-- **12 months of history**: January 2024 – December 2024
+- **12 months of history**: January 2024 to December 2024
 - **108 total records** (9 properties x 12 months)
 
 ### Files

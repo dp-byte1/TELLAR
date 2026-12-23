@@ -1,5 +1,5 @@
 """
-TELLAR — Synthetic Portfolio Data Verification (Step 3)
+TELLAR: Synthetic Portfolio Data Verification (Step 3)
 
 Programmatically checks the generated dataset for structural integrity,
 financial consistency, and the presence/plausibility of planted problems.

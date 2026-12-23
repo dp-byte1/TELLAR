@@ -1,5 +1,5 @@
 """
-TELLAR — Verify the Streamlit UI's data (Step 6)
+TELLAR: Verify the Streamlit UI's data (Step 6)
 
 The UI (ui/data.py) recomputes findings live from the raw CSV using the
 same engine/rules modules as scripts/run_rules.py, rather than reading
@@ -58,7 +58,7 @@ for label, (actual, shown_on_screen) in checks.items():
 
 print()
 print("=" * 70)
-print("SUPPORTING-NUMBERS TABLE — Harbor Point Industrial NOI Decline finding")
+print("SUPPORTING-NUMBERS TABLE - Harbor Point Industrial NOI Decline finding")
 print("=" * 70)
 metrics = ui_data["metrics"]
 hp = metrics[metrics["property"] == "Harbor Point Industrial"].sort_values("reporting_period")

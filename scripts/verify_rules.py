@@ -1,10 +1,10 @@
 """
-TELLAR — Verify the Rule-Based Intelligence Engine (Step 5)
+TELLAR: Verify the Rule-Based Intelligence Engine (Step 5)
 
 Checks that the findings engine actually does its job:
   1. Every property with a planted problem produced a relevant finding.
   2. The one deliberately non-material event (Copperfield's capex spike)
-     did NOT produce a finding — and shows the paper trail for why not.
+     did NOT produce a finding - and shows the paper trail for why not.
   3. No unrelated / "clean" property-metric combination produced a
      spurious finding.
   4. Every finding is traceable back to real numbers in the underlying data
@@ -26,7 +26,7 @@ metrics = pd.read_csv("data/calculated_metrics.csv")
 findings, triggers = run_rules(metrics)
 
 print("=" * 70)
-print("COVERAGE — does every planted problem show up as a finding?")
+print("COVERAGE - does every planted problem show up as a finding?")
 print("=" * 70)
 
 EXPECTED = {
@@ -55,7 +55,7 @@ print(f"All 9 planted-problem properties have >=1 finding: {'OK' if all_covered 
 
 print()
 print("=" * 70)
-print("FALSE-ALARM CONTROL — Copperfield's capex spike")
+print("FALSE-ALARM CONTROL - Copperfield's capex spike")
 print("=" * 70)
 log = capex_materiality_log(metrics)
 print(log.to_string(index=False))
@@ -70,7 +70,7 @@ print(f"Copperfield capex produced a finding: {copperfield_capex_finding}  -> "
 
 print()
 print("=" * 70)
-print("NOISE CONTROL — properties with NO planted problem in a given category")
+print("NOISE CONTROL - properties with NO planted problem in a given category")
 print("=" * 70)
 # These property/category pairs have no planted issue and should not appear.
 UNEXPECTED = [
@@ -87,7 +87,7 @@ for prop, category in UNEXPECTED:
 
 print()
 print("=" * 70)
-print("TRACEABILITY — spot-check one finding's numbers against raw data")
+print("TRACEABILITY - spot-check one finding's numbers against raw data")
 print("=" * 70)
 sample = findings[findings["property"] == "Granite Logistics Center"].iloc[0]
 raw = metrics[metrics["property"] == "Granite Logistics Center"].copy()

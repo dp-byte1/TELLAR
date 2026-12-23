@@ -1,5 +1,5 @@
 """
-TELLAR — Verify the Upload Loader & Validator (Step 7)
+TELLAR: Verify the Upload Loader & Validator (Step 7)
 
 Checks the new data/loader.py against the 10 scenarios that matter:
   1. Existing synthetic CSV loads successfully
@@ -35,7 +35,7 @@ results = []
 def check(name, condition, detail=""):
     status = PASS if condition else FAIL
     results.append((status, name, detail))
-    print(f"[{status}] {name}" + (f" — {detail}" if detail else ""))
+    print(f"[{status}] {name}" + (f" - {detail}" if detail else ""))
 
 
 def csv_file(df, filename="upload.csv"):

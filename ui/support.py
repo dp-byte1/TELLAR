@@ -1,5 +1,5 @@
 """
-TELLAR UI — maps each rule to the raw/calculated columns that support it.
+TELLAR UI: maps each rule to the raw/calculated columns that support it.
 
 This is presentation logic only (which numbers to show for a given finding).
 The numbers themselves come entirely from engine/calculations.py.
@@ -62,7 +62,7 @@ def magnitude_label(category, value):
     """A short, bold headline figure for a finding row, e.g. '-15.3%' or
     '-6.7 pts'. Purely a display transform of the rule's own `latest_value`."""
     if value is None or value != value:
-        return "—"
+        return "n/a"
     if category in POINTS_CATEGORIES:
         return f"{value:+.1f} pts"
     if abs(value) >= 100:

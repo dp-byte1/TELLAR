@@ -1,11 +1,11 @@
 """
-TELLAR — Financial Calculation Engine (Step 4)
+TELLAR: Financial Calculation Engine (Step 4)
 
 Turns the raw property-month data into the derived metrics later steps
 build on: margins, variances vs. plan, growth rates, trailing trends, and
 peer comparisons.
 
-This module only calculates. It does not decide what counts as "notable" —
+This module only calculates. It does not decide what counts as "notable" -
 that judgment (thresholds, alerts) belongs to Step 5 (rule-based
 intelligence), which will be built on top of these numbers.
 """

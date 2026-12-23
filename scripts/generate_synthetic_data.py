@@ -1,5 +1,5 @@
 """
-TELLAR — Synthetic Portfolio Data Generator (Step 3)
+TELLAR: Synthetic Portfolio Data Generator (Step 3)
 
 Generates a fictional, internally-consistent 12-month real estate portfolio
 dataset with realistic financial relationships and deliberately planted
@@ -213,7 +213,7 @@ df = pd.DataFrame(rows)
 
 # ---------------------------------------------------------------------------
 # Enforce exact consistency after rounding (rounding can introduce
-# penny-level drift — recompute the derived totals from the rounded inputs
+# penny-level drift - recompute the derived totals from the rounded inputs
 # so the dataset is exactly internally consistent, not just approximately).
 # ---------------------------------------------------------------------------
 df["total_revenue"] = (df["rental_income"] + df["other_income"]).round(2)

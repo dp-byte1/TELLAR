@@ -1,13 +1,13 @@
 """
-TELLAR UI — data loading
+TELLAR UI: data loading
 
 Deliberately thin: it hands a raw property-month DataFrame straight to the
 Step 4 calculation engine and Step 5 rules engine. The UI does not compute
-any financial metric or threshold itself — see engine/calculations.py and
+any financial metric or threshold itself - see engine/calculations.py and
 rules/rules_engine.py for that.
 
 `build_portfolio_bundle` is the one function that actually runs the
-pipeline, and it doesn't care where the DataFrame came from — the demo CSV
+pipeline, and it doesn't care where the DataFrame came from - the demo CSV
 (via `load_demo_portfolio`) and an uploaded file (via data/loader.py,
 called from app.py) both end up here. That's the whole point of Step 7:
 one engine, two possible sources.

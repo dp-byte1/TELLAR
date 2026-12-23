@@ -1,5 +1,5 @@
 """
-TELLAR — Verify the Calculation Engine (Step 4)
+TELLAR: Verify the Calculation Engine (Step 4)
 
 Independently recomputes a sample of the calculated metrics by hand (using
 plain pandas, not the engine module) and checks they match. Also prints the
@@ -57,7 +57,7 @@ print(f"First month per property has no prior month (NaN growth) -> "
 
 print()
 print("=" * 70)
-print("PLANTED-PROBLEM CHECK — do the calculated metrics surface them?")
+print("PLANTED-PROBLEM CHECK - do the calculated metrics surface them?")
 print("=" * 70)
 
 
