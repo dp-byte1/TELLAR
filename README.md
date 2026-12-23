@@ -1,8 +1,8 @@
 # TELLAR: Portfolio Intelligence
 
 TELLAR is a decision-support tool for real estate investment teams. It
-doesn't just report numbers. It tells you what changed, why it changed,
-and whether it deserves attention.
+doesn't just report numbers. It tells you what changed, why it matters,
+and what to check next.
 
 This is a V0 prototype built with synthetic data only. No real client data,
 AI, database, or authentication is involved yet.
