@@ -4,6 +4,10 @@ TELLAR is a decision-support tool for real estate investment teams. It
 doesn't just report numbers. It tells you what changed, why it matters,
 and what to check next.
 
+It compares each property with its own past, its own budget and similar
+properties in the portfolio, so a problem is judged against that property's
+own numbers. The alert limits are fixed rules and are the same for every property.
+
 This is a V0 prototype built with synthetic data only. No real client data,
 AI, database, or authentication is involved yet.
 
